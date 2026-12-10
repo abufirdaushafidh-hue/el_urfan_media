@@ -1,0 +1,166 @@
+{
+  "entities": {
+    "DailyNote": {
+      "title": "DailyNote",
+      "description": "User-authored spiritual daily note or reflection synced per user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID"
+        },
+        "title": {
+          "type": "string",
+          "description": "Note title (1-120 chars)"
+        },
+        "content": {
+          "type": "string",
+          "description": "Note body content (1-5000 chars)"
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Gregorian date key in YYYY-MM-DD format"
+        },
+        "hijriDateLabel": {
+          "type": "string",
+          "description": "Formatted Hijri date label for display"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["IBADAH", "REFLEKSI", "DOA", "SYUKUR", "TARGET"],
+          "description": "Note category"
+        },
+        "mood": {
+          "type": "string",
+          "enum": ["TENANG", "BERSYUKUR", "SEMANGAT", "MUHASABAH", "HARAP"],
+          "description": "User spiritual mood"
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the note is pinned"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "content",
+        "dateKey",
+        "category",
+        "mood",
+        "pinned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PrayerLog": {
+      "title": "PrayerLog",
+      "description": "Daily checklist of 5 obligatory prayers and morning/evening dhikr.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID"
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Gregorian date key YYYY-MM-DD"
+        },
+        "subuhDone": { "type": "boolean" },
+        "dzuhurDone": { "type": "boolean" },
+        "asharDone": { "type": "boolean" },
+        "maghribDone": { "type": "boolean" },
+        "isyaDone": { "type": "boolean" },
+        "dzikirPagiDone": { "type": "boolean" },
+        "dzikirSoreDone": { "type": "boolean" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "subuhDone",
+        "dzuhurDone",
+        "asharDone",
+        "maghribDone",
+        "isyaDone",
+        "dzikirPagiDone",
+        "dzikirSoreDone",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HadithBookmark": {
+      "title": "HadithBookmark",
+      "description": "Bookmarked daily hadith or dhikr item for quick reference.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID"
+        },
+        "hadithId": {
+          "type": "string",
+          "description": "Stable identifier of the hadith"
+        },
+        "title": {
+          "type": "string",
+          "description": "Short hadith title"
+        },
+        "narrator": {
+          "type": "string",
+          "description": "Hadith narrator and source"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "hadithId",
+        "title",
+        "narrator",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/daily_notes/{noteId}": {
+      "schema": { "$ref": "#/entities/DailyNote" },
+      "description": "User-owned daily spiritual notes and reflections."
+    },
+    "/users/{userId}/prayer_logs/{dateKey}": {
+      "schema": { "$ref": "#/entities/PrayerLog" },
+      "description": "User-owned daily obligatory prayer and morning/evening dhikr completion log."
+    },
+    "/users/{userId}/hadith_bookmarks/{hadithId}": {
+      "schema": { "$ref": "#/entities/HadithBookmark" },
+      "description": "User-owned bookmarked hadiths."
+    }
+  }
+}

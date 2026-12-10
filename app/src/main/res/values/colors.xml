@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="emerald_primary">#FF0D4F3C</color>
+    <color name="emerald_dark">#FF072B20</color>
+    <color name="gold_accent">#FFD9B25F</color>
+    <color name="ivory_surface">#FFFAF7F0</color>
+    <color name="widget_bg">#FF0D3D2F</color>
+    <color name="widget_card_inner">#FF155240</color>
+    <color name="widget_text_primary">#FFFAF7F0</color>
+    <color name="widget_text_muted">#FFC4DDD4</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

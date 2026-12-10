@@ -1,0 +1,6 @@
+{
+  "name": "el_urfan",
+  "description": "el_urfan — Aplikasi waktu sholat akurat, kalender Hijriyah, pengingat adzan otomatis, hadits harian, dzikir pagi dan sore, widget homescreen, serta catatan harian.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

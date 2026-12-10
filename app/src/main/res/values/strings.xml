@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">el_urfan</string>
+    <string name="widget_description">Jadwal waktu sholat akurat, tanggal Hijriyah, dan hitung mundur sholat berikutnya.</string>
+    <string name="local_privacy_note">Semua catatan harian, mutaba\'ah ibadah, dan penanda hadits disimpan secara pribadi di perangkat Anda tanpa perlu login.</string>
+    <string name="nav_prayer">Sholat</string>
+    <string name="nav_calendar">Hijriyah</string>
+    <string name="nav_dhikr">Dzikir</string>
+    <string name="nav_notes">Catatan</string>
+    <string name="nav_settings">Setelan</string>
+</resources>
